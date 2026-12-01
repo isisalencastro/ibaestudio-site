@@ -1,9 +1,23 @@
 # IBA Estúdio
 
-Site institucional da IBA Estúdio. SPA em React + Tailwind CSS, com Framer Motion nos componentes que já
-usavam e Lenis na rolagem suave.
+🇺🇸 English · 🇧🇷 [Leia em português](README.pt-BR.md)
 
-## Desenvolvimento
+**Live:** [www.ibaestudio.com](https://www.ibaestudio.com)
+
+Company website for IBA Estúdio, a games and animation studio for brands. A React + Tailwind CSS single-page app,
+with Framer Motion in the components that already used it and Lenis for smooth scrolling. The site content is in
+Brazilian Portuguese.
+
+## Highlights
+
+- **Per-route prerendering for SEO**: a post-build script writes `dist/<route>/index.html` with each route's own title,
+  description, canonical and Open Graph tags, so Google, WhatsApp and LinkedIn see the right metadata without running JS.
+- **Motion tokens as a single source of truth** (`src/lib/motion.js`), with `prefers-reduced-motion` fully respected.
+- **Local accessibility gate** for contrast and accessible names, run before every release.
+- **Visual verifier** that checks the live page at five viewport widths.
+- **Bundle weight report** (raw and gzip) of the first load.
+
+## Development
 
 ```bash
 npm install
@@ -16,95 +30,89 @@ npm run dev
 npm run build
 ```
 
-Gera a versão de produção em `dist/`. O build tem duas etapas: `vite build` e `scripts/prerender.mjs`.
+Outputs the production build to `dist/`. The build has two steps: `vite build` and `scripts/prerender.mjs`.
 
-Para saber o peso do que a pessoa baixa (JS, CSS e HTML da primeira carga, cru e em gzip):
+To see how much a visitor downloads (JS, CSS and HTML of the first load, raw and gzipped):
 
 ```bash
 npm run peso
 ```
 
-## Movimento (leia antes de mexer em animação)
+## Motion (read before touching animations)
 
-Os números vivem em `src/lib/motion.js`, espelho da seção Motion tokens do `docs/DESIGN.md`. Não invente
-valor novo no meio de um componente.
+The numbers live in `src/lib/motion.js`, mirroring the Motion tokens section of `docs/DESIGN.md`. Do not invent new
+values inside a component.
 
-A linguagem veio do site entregue à 3i Distribuidora, reduzida ao envelope da IBA. Três regras que não se
-negociam:
+Three non-negotiable rules:
 
-1. **`prefers-reduced-motion` manda.** O script no `<head>` do `index.html` só coloca a classe `movimento`
-   no `<html>` quando há JavaScript e a pessoa não pediu redução. Toda regra de CSS que esconde algo para
-   revelar depois está presa a essa classe. Sem ela, o site aparece estático e completo.
-2. **Nada é escondido com `display: none` ou `visibility: hidden`.** Revelação é `transform` e `opacity`.
-3. **Nada depende da rolagem para existir.** O que está na tela no primeiro instante aparece sem a pessoa
-   rolar; o que está abaixo entra quando chega perto (top 85%). Se o documento não puder mais rolar, tudo o
-   que faltar é revelado na hora.
+1. **`prefers-reduced-motion` wins.** The script in the `<head>` of `index.html` adds the `movimento` class to `<html>`
+   only when JavaScript is available and the user has not asked for reduced motion. Every CSS rule that hides
+   something to reveal it later is tied to that class. Without it, the site renders static and complete.
+2. **Nothing is hidden with `display: none` or `visibility: hidden`.** Reveals use `transform` and `opacity`.
+3. **Nothing depends on scrolling to exist.** What is on screen at first paint appears without scrolling; what is
+   below enters as it approaches (top 85%). If the document can no longer scroll, everything left is revealed at once.
 
-## Cabeçalho de cada página (leia antes de criar página nova)
+## Per-page head tags (read before adding a page)
 
-O site é uma SPA, mas cada endereço é publicado com o próprio título, descrição, canonical e Open Graph.
-Quem manda nisso é o mapa em `src/lib/seo.js`:
+The site is an SPA, but every URL is published with its own title, description, canonical and Open Graph tags. The
+source of truth is the map in `src/lib/seo.js`:
 
-- `Seo.jsx` aplica o mapa quando a pessoa navega dentro do site.
-- `scripts/prerender.mjs` grava `dist/<rota>/index.html` já com o meta daquela rota, no build. É esse
-  arquivo que o Google, o WhatsApp e o LinkedIn leem, porque nenhum deles executa o JavaScript do site.
+- `Seo.jsx` applies the map during in-app navigation.
+- `scripts/prerender.mjs` writes `dist/<route>/index.html` with that route's metadata at build time. That is the file
+  Google, WhatsApp and LinkedIn read, since none of them execute the site's JavaScript.
 
-**Ao criar uma página nova, acrescente a rota no mapa e em `vercel.json`.** Sem isso, o HTML publicado
-sai com o texto padrão e a rota responde 404 para quem chega de fora.
+**When creating a new page, add the route to the map and to `vercel.json`.** Otherwise the published HTML ships with
+the default text and the route returns 404 to external visitors. New pages also need a `<Seo />` at the top, with no
+props (props are for exceptions only).
 
-Para rota nova também vale: a página precisa de um `<Seo />` no topo, sem props. As props só existem para
-caso de exceção.
+## Structure
 
-## Estrutura
+- `src/pages/`: pages (Home, Services, About, Contact, Policies, 404)
+- `src/components/`: Header, Footer, Seo, floating WhatsApp button, Reveal, TituloRevelado, TransicaoPagina,
+  LuzCartao, icons
+- `src/lib/motion.js`: motion numbers (single source)
+- `src/lib/revelacao.js`: decides when each block is revealed, with a single listener per page
+- `src/lib/rolagemSuave.js`: Lenis, anchors offset by the navbar, scroll to top on route change
+- `src/lib/magnetismo.js`: magnetic buttons, mouse only
+- `src/lib/seo.js`: title and description per route (single source)
+- `src/lib/site.js`: constants (WhatsApp, email) and link helpers
+- `public/img/`: favicon and official logo
+- `public/404.html`: error page served by Vercel for unknown URLs
+- `public/robots.txt` and `public/sitemap.xml`: SEO
+- `scripts/prerender.mjs`: writes per-route HTML after the build
+- `scripts/peso.mjs`: measures build weight, raw and gzipped
+- `verificador/verifica.cjs`: checks the published page at five widths
+- `verificador/gate-acessibilidade.cjs`: **local** contrast and accessible-name gate, before publishing
 
-- `src/pages/`: páginas (Home, Serviços, Sobre, Contato, Políticas, 404; a Praxe vive na LP própria)
-- `src/components/`: Header, Footer, Seo, WhatsApp flutuante, Reveal, TituloRevelado, TransicaoPagina,
-  LuzCartao, ícones
-- `src/lib/motion.js`: os números do movimento (fonte única)
-- `src/lib/revelacao.js`: quem decide a hora de revelar cada bloco, com um listener só para a página
-- `src/lib/rolagemSuave.js`: Lenis, âncoras com offset da navbar, rolagem para o topo na troca de rota
-- `src/lib/magnetismo.js`: botão magnético, só em mouse
-- `src/lib/seo.js`: título e descrição de cada rota (fonte única)
-- `src/lib/site.js`: constantes (WhatsApp, e-mail) e helpers de link
-- `public/img/`: favicon e logo oficial
-- `public/404.html`: página de erro servida pelo Vercel em endereço inexistente
-- `public/robots.txt` e `public/sitemap.xml`: SEO
-- `scripts/prerender.mjs`: grava o HTML por rota depois do build
-- `scripts/peso.mjs`: mede o peso do build, cru e em gzip
-- `verificador/verifica.cjs`: confere a página publicada em cinco larguras
-- `verificador/gate-acessibilidade.cjs`: gate **local** de contraste e nome acessível, antes de publicar
+## Releasing
 
-## Ao publicar
-
-Antes de publicar, com o preview local de pé (`npm run build && npm run preview`), rodar o gate de
-acessibilidade. Ele é local de propósito, não é rotina contra o site no ar:
+With the local preview running (`npm run build && npm run preview`), run the accessibility gate. It is local on
+purpose, not a routine against the live site:
 
 ```bash
 npm run gate -- --local 4173 / /servicos /sobre /contato
 ```
 
-O push na branch principal publica sozinho na Vercel. Antes de considerar pronto, rodar o verificador
-contra o endereço no ar:
+Pushing to the main branch deploys to Vercel automatically. Before calling it done, run the verifier against the live
+URL:
 
 ```bash
 node verificador/verifica.cjs https://www.ibaestudio.com/servicos
 ```
 
-E conferir o cabeçalho que o robô lê (o que o `curl` traz, não o que a tela mostra):
+And check the head the crawler reads (what `curl` returns, not what the screen shows):
 
 ```bash
 curl -s https://www.ibaestudio.com/servicos | grep '<title>'
 ```
 
-## Pendências conhecidas (verificadas em 20/09/2026)
+## Known issues (checked on 2026-09-20)
 
-- Em página curta, como `/blog` (que existia na época), o botão flutuante do WhatsApp (`fixed right-5 bottom-5`, 56px) cobre
-  parte do link "Política de privacidade" do rodapé por volta de 1024px de largura. Medido com
-  `document.elementFromPoint` em grade: 4 de 16 pontos do link caem sob o botão, o centro continua
-  clicável. Não afeta celular (verificado a 360 e 390). Fica pendente porque corrigir mexe no
-  posicionamento do rodapé, que é decisão de layout da Isis.
+- On short pages, around 1024px wide, the floating WhatsApp button (`fixed right-5 bottom-5`, 56px) covers part of the
+  "Privacy policy" link in the footer. Measured with `document.elementFromPoint` on a grid: 4 of 16 points of the link
+  fall under the button; the center stays clickable. Mobile is not affected (checked at 360 and 390). Left pending
+  because the fix changes the footer layout.
 
-## Contato
+## Contact
 
-- WhatsApp: 5551993307386
-- E-mail: contato@ibaestudio.com
+- Email: contato@ibaestudio.com
