@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 460" width="1240" height="460">
+  <title>Nó: expressões</title>
+  <!-- Só os olhos mudam: o corpo é o símbolo da marca e fica sempre igual. Para animar, os tentáculos podem balançar. -->
+  <defs><g id="corpo"><g fill="none" stroke="#185cb6" stroke-width="44">
+    <path d="M152 172 V127 A105 105 0 0 1 362 127 V265 A65 65 0 0 0 492 265 A65 65 0 0 0 410 202"/>
+    <path d="M146 281 A64 64 0 1 1 112 202 L229 262"/>
+    <path d="M301 311 A64 64 0 1 1 223 304 L318 245"/>
+  </g></g></defs>
+  <rect width="1240" height="460" fill="#f3f6fc"/>
+  <g font-family="Nunito, sans-serif" font-weight="700" font-size="22" fill="#1d1b2c" text-anchor="middle">
+    <g transform="translate(20 40) scale(.55)"><use href="#corpo"/><circle cx="223" cy="132" r="21" fill="#185cb6"/><circle cx="291" cy="132" r="21" fill="#185cb6"/>
+      <path d="M431 92Q436 123 467 128Q436 133 431 165Q426 133 395 128Q426 123 431 92Z" fill="#ffbd59"/></g>
+    <text x="160" y="320">Padrão</text>
+    <g transform="translate(320 40) scale(.55)"><use href="#corpo"/><path d="M205 140 Q223 112 241 140 M273 140 Q291 112 309 140" fill="none" stroke="#185cb6" stroke-width="14" stroke-linecap="round"/></g>
+    <text x="460" y="320">Feliz</text>
+    <g transform="translate(620 40) scale(.55)"><use href="#corpo"/><circle cx="223" cy="128" r="28" fill="#185cb6"/><circle cx="291" cy="128" r="28" fill="#185cb6"/>
+      <circle cx="232" cy="119" r="9" fill="#fff"/><circle cx="300" cy="119" r="9" fill="#fff"/></g>
+    <text x="760" y="320">Surpreso</text>
+    <g transform="translate(920 40) scale(.55)"><use href="#corpo"/><circle cx="223" cy="132" r="21" fill="#185cb6"/><path d="M272 134 h38" stroke="#185cb6" stroke-width="14" stroke-linecap="round"/></g>
+    <text x="1060" y="320">Piscando</text>
+  </g>
+  <text x="20" y="390" font-family="Nunito, sans-serif" font-size="20" fill="#6b6880">Na série, o Nó é o companheiro de aventura da protagonista.</text>
+  <text x="20" y="420" font-family="Nunito, sans-serif" font-size="20" fill="#6b6880">O corpo não muda; a expressão vem dos olhos e do balanço dos tentáculos.</text>
+</svg>

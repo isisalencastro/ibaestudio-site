@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 448" width="512" height="448">
+  <title>Nó, o polvo do IBA Estúdio</title>
+  <!-- Redesenho em vetor do símbolo oficial (ibaestudio-site public/img/simbolo-iba.png): uma linha só, com os
+       tentáculos dando nó. Os cortes nas pontas são as passagens por baixo. Sem contorno: o traço é o desenho. -->
+  <g fill="none" stroke="#185cb6" stroke-width="44">
+    <path d="M152 172 V127 A105 105 0 0 1 362 127 V265 A65 65 0 0 0 492 265 A65 65 0 0 0 410 202"/>
+    <path d="M146 281 A64 64 0 1 1 112 202 L229 262"/>
+    <path d="M301 311 A64 64 0 1 1 223 304 L318 245"/>
+  </g>
+  <circle cx="223" cy="132" r="21" fill="#185cb6"/><circle cx="291" cy="132" r="21" fill="#185cb6"/>
+  <path d="M431 92Q436 123 467 128Q436 133 431 165Q426 133 395 128Q426 123 431 92Z" fill="#ffbd59"/>
+</svg>
