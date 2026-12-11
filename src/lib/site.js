@@ -28,6 +28,9 @@ export const PRAXE_ATIVA = false
 // proprios, entao o link abre em aba nova para nao tirar o visitante da pagina de servico.
 export const JOGOS_URL = 'https://jogos.ibaestudio.com'
 
+// Demos dos modelos de jogo para marcas: páginas estáticas em public/demos (fora da SPA, por isso link comum).
+export const DEMOS_URL = '/demos'
+
 export const WA_MESSAGES = {
   orcamento: 'Olá! Vim pelo site da IBA e quero pedir um orçamento.',
   geral: 'Olá! Vim pelo site da IBA e quero falar com vocês.',

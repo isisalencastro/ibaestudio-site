@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { EASE, NAVBAR, PRIMEIRA_TELA, movimentoLigado } from '../lib/motion'
-import { JOGOS_URL } from '../lib/site'
+import { DEMOS_URL, JOGOS_URL } from '../lib/site'
 
 const links = [
   { to: '/servicos', label: 'Serviços' },
   { to: '/sobre', label: 'Sobre' },
   { to: '/perguntas-frequentes', label: 'Dúvidas' },
+  { href: DEMOS_URL, label: 'Demos' },
   { href: JOGOS_URL, label: 'Jogos' }
 ]
 
