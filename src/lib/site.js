@@ -8,9 +8,11 @@ export const EMAIL = 'contato@ibaestudio.com'
 // separado e nao cruza com o da IBA em nenhum elemento.
 export const INSTAGRAM_URL = 'https://www.instagram.com/ibaestudios/'
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/ibaestudios/'
+export const YOUTUBE_URL = 'https://www.youtube.com/@IBAEstudio'
 export const REDES = [
   { nome: 'Instagram', usuario: '@ibaestudios', url: INSTAGRAM_URL },
-  { nome: 'LinkedIn', usuario: 'IBA Estudio', url: LINKEDIN_URL }
+  { nome: 'LinkedIn', usuario: 'IBA Estudio', url: LINKEDIN_URL },
+  { nome: 'YouTube', usuario: '@IBAEstudio', url: YOUTUBE_URL }
 ]
 
 // Praxe: produto da IBA (packs de skills para agente de codigo). A marca IBA nao aparece na

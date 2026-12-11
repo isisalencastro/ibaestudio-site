@@ -3,9 +3,9 @@ import { waLink, mailLink, REDES, PRAXE_URL, PRAXE_ATIVA, JOGOS_URL } from '../l
 import { SERVICOS, rotaDoServico } from '../lib/conteudo'
 import Reveal from './Reveal'
 import MarcaRodape from './MarcaRodape'
-import { InstagramIcon, LinkedInIcon } from './Icons'
+import { InstagramIcon, LinkedInIcon, YouTubeIcon } from './Icons'
 
-const ICONE = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon }
+const ICONE = { Instagram: InstagramIcon, LinkedIn: LinkedInIcon, YouTube: YouTubeIcon }
 
 export default function Footer() {
   return (

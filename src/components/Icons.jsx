@@ -65,3 +65,11 @@ export function LinkedInIcon({ size = 20, className = '' }) {
     </svg>
   )
 }
+
+export function YouTubeIcon({ size = 20, className = '' }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path fillRule="evenodd" d="M4.5 4h15A4.5 4.5 0 0 1 24 8.5v7a4.5 4.5 0 0 1-4.5 4.5h-15A4.5 4.5 0 0 1 0 15.5v-7A4.5 4.5 0 0 1 4.5 4zM9.6 8.2v7.6l6.6-3.8z" />
+    </svg>
+  )
+}
