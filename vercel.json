@@ -72,6 +72,11 @@
       "permanent": true
     },
     {
+      "source": "/demos/corrida-maluca/",
+      "destination": "/demos/corre-corre/",
+      "permanent": true
+    },
+    {
       "source": "/demos/corrida-maluca/:path*",
       "destination": "/demos/corre-corre/:path*",
       "permanent": true
