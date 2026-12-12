@@ -146,7 +146,7 @@ if (problemas.length) {
 const hoje = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10)
 const prioridade = (r) => (r === '/' ? '1.0' : r.startsWith('/servicos') ? '0.9' : r === '/politicas' ? '0.3' : '0.7')
 // /demos é estática (public/demos), fora das rotas do React: entra aqui à mão.
-const urls = [...Object.keys(ROTAS), '/demos']
+const urls = [...Object.keys(ROTAS), '/demos/'] // com barra, igual ao canonical da página
   .map((r) => `  <url>\n    <loc>${ORIGIN}${r === '/' ? '/' : r}</loc>\n    <lastmod>${hoje}</lastmod>\n    <priority>${prioridade(r)}</priority>\n  </url>`)
   .join('\n')
 fs.writeFileSync(

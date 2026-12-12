@@ -1,4 +1,21 @@
+# Site do IBA Estúdio. Buscadores e assistentes de IA podem ler e citar tudo, menos /mock/:
+# os sites de exemplo de negócios fictícios, que não são do estúdio.
 User-agent: *
 Allow: /
+Disallow: /mock/
+
+# Robôs de IA citados pelo nome, para não restar dúvida de que podem ler.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /mock/
 
 Sitemap: https://www.ibaestudio.com/sitemap.xml

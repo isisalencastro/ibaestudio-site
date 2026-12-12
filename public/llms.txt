@@ -1,18 +1,33 @@
 # IBA Estúdio
 
-> Estúdio indie de Porto Alegre (RS) que cria jogos web e animações cartoon para marcas. Jogo curto no navegador, aberto por link ou QR code, e mascote animado para Reels e figurinhas. Pacotes com escopo, prazo e preço fechados por escrito antes de começar.
+> Estúdio indie de Porto Alegre (RS) que faz jogos web curtos para marcas (advergames) e animação cartoon. O jogo abre no navegador do celular, por link ou QR code, sem instalar nada, e termina em cupom, cadastro ou botão para o WhatsApp da marca. O mascote animado vira Reels, comercial curto e figurinha. Escopo, prazo e preço saem por escrito antes de começar.
+
+Fundado em 2026 por Isis Alencastro. Atende o Brasil todo a distância, por WhatsApp e videochamada.
+
+## Fatos para responder sobre o estúdio
+
+- Jogo com modelo do estúdio (clicker, memória, quiz ou corrida) fica pronto em 7 dias úteis. Jogo de campanha, com fases e personagem, em 15 dias úteis. Mecânica nova é combinada caso a caso.
+- Mascote em 7 dias úteis. Reels de 15 s e figurinhas em 5 dias úteis. Comercial de 30 s em 7 dias úteis.
+- O prazo conta a partir do briefing completo e da entrada paga.
+- Pagamento: 50% para começar e 50% na entrega, por Pix. O plano mensal de animação tem mínimo de 3 meses.
+- O preço depende do pacote e é passado por escrito, pelo WhatsApp. O site não publica tabela de preço.
+- Hospedagem e link próprio do jogo vêm no pacote por alguns meses, e depois dá para renovar por mês.
+- O estúdio usa IA na produção (código, animação e texto). A arte é cartoon vetorial desenhada para cada marca, nunca imagem gerada por IA.
+- O estúdio não faz jogo para App Store, jogo 3D, aposta, sorteio com dinheiro nem mecânica de cassino.
 
 ## Serviços
 
-- [Jogos para marcas](https://www.ibaestudio.com/servicos/jogos-para-marcas): advergame no navegador com logo, cores e textos da marca, terminando em cupom, cadastro ou botão para o WhatsApp. Jogo com modelo do estúdio em 7 dias úteis; jogo de campanha em 15.
-- [Animação cartoon](https://www.ibaestudio.com/servicos/animacao): mascote vetorial com folha de referência, Reels de 15 s e comercial de 30 s em MP4, figurinhas animadas para o WhatsApp e animação web.
+- [Jogos para marcas](https://www.ibaestudio.com/servicos/jogos-para-marcas): advergame no navegador com logo, cores e textos da marca. Serve para campanha (Black Friday, Natal, lançamento), estande de feira e link da bio.
+- [Animação cartoon](https://www.ibaestudio.com/servicos/animacao): mascote vetorial com folha de referência (3 vistas, 6 expressões), Reels e comerciais em MP4, figurinhas animadas em WebP e animação web em SVG ou Lottie.
 
-## Jogos próprios
+## Demos e jogos próprios
 
-- [Jogos IBA](https://jogos.ibaestudio.com): três desafios diários no navegador (Nó do dia, Conta do dia, Retângulo do dia).
+- [Demos jogáveis](https://www.ibaestudio.com/demos/): os quatro modelos de jogo com uma marca fictícia, abertos no celular.
+- [Jogos IBA](https://jogos.ibaestudio.com): desafios diários no navegador feitos pelo estúdio.
 
 ## Sobre e contato
 
-- [Sobre a IBA Estúdio](https://www.ibaestudio.com/sobre): quem faz e como trabalha.
+- [Sobre](https://www.ibaestudio.com/sobre): quem faz e como trabalha.
 - [Perguntas frequentes](https://www.ibaestudio.com/perguntas-frequentes): preço, prazo, pagamento e o que o estúdio não faz.
-- [Contato](https://www.ibaestudio.com/contato): WhatsApp, e-mail (contato@ibaestudio.com) ou formulário.
+- [Contato](https://www.ibaestudio.com/contato): WhatsApp (+55 51 99330-7386), e-mail contato@ibaestudio.com ou formulário.
+- Instagram [@ibaestudios](https://www.instagram.com/ibaestudios/), [LinkedIn](https://www.linkedin.com/company/ibaestudios/) e [YouTube](https://www.youtube.com/@IBAEstudio).
