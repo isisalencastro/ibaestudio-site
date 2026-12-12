@@ -135,16 +135,20 @@ export default function Sobre() {
           <SectionLabel>Quem fundou</SectionLabel>
 
           <Reveal delay={0.1}>
-            <div className="flex flex-col sm:flex-row items-start gap-8">
-              <img
-                src="/img/foto-isis-round.png"
-                alt="Isis Alencastro, fundadora da IBA Estúdio"
-                width="160"
-                height="160"
-                loading="lazy"
-                decoding="async"
-                className="w-40 h-40 rounded-full object-cover border border-gray-200 shadow shrink-0"
-              />
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-8 text-center sm:text-left">
+              {/* A Isis desenhada no estilo Traço, acenando (loop em WebP animado). Com movimento reduzido, o quadro parado. */}
+              <picture className="shrink-0">
+                <source srcSet="/img/isis-retrato.png" media="(prefers-reduced-motion: reduce)" />
+                <img
+                  src="/img/isis-retrato.webp"
+                  alt="Ilustração cartoon da Isis Alencastro, fundadora da IBA Estúdio, acenando"
+                  width="160"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-40 h-40 rounded-full object-cover border-[3px] border-ink shadow-[0_6px_0_rgb(var(--c-ink))]"
+                />
+              </picture>
               <div className="pt-1">
                 <h2 id="fundadora-titulo" className="text-[1.5rem] mb-1">Isis Alencastro</h2>
                 <p className="text-gray-500">fundadora, à frente do estúdio desde 2026</p>
