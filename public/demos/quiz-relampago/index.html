@@ -2,16 +2,26 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <base href="/demos/quiz-relampago/">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#185CB6">
-  <title>Quiz Relâmpago, IBA Estúdio</title>
+  <meta name="theme-color" content="#F3F6FC">
+  <title>Jogo</title>
+  <!-- Gerado por _kit/sincronizar.mjs: edite _kit/index.html. O fundo (formas pastel e pontilhado) é CSS e cobre a
+       tela inteira; o canvas do jogo é transparente por cima. -->
   <style>
-    html, body { margin: 0; height: 100%; background: #185CB6; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; height: 100%; overflow: hidden; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      background:
+        radial-gradient(circle at 6% 10%, #DFE9FB 0 18vmax, transparent calc(18vmax + 1px)),
+        radial-gradient(circle at 100% 34%, #FFECD0 0 13vmax, transparent calc(13vmax + 1px)),
+        radial-gradient(circle at 0% 78%, #D8F2E2 0 15vmax, transparent calc(15vmax + 1px)),
+        radial-gradient(circle at 96% 100%, #ECE5FD 0 20vmax, transparent calc(20vmax + 1px)),
+        radial-gradient(rgba(29, 27, 44, .09) 1.4px, transparent 1.6px) 0 0 / 22px 22px,
+        #F3F6FC;
+    }
     #jogo { position: fixed; inset: 0; }
-    #carregando { position: fixed; inset: 0; display: grid; place-items: center; color: #fff; font: 700 20px system-ui, sans-serif; }
+    #carregando { position: fixed; inset: 0; display: grid; place-items: center; color: #185CB6; font: 900 20px system-ui, sans-serif; }
   </style>
-  <script type="module" crossorigin src="./assets/index-Cq2LuTG7.js"></script>
+  <script type="module" crossorigin src="./assets/index-ClBTUvQG.js"></script>
 </head>
 <body>
   <div id="jogo"><div id="carregando">Carregando...</div></div>
