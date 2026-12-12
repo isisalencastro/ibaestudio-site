@@ -1,6 +1,7 @@
 /**
- * Tema do site: segue o navegador (prefers-color-scheme). Não há botão de troca: quem
- * escolhe é o sistema da pessoa, e o site acompanha, inclusive com a página aberta.
+ * Tema do site: claro ou escuro. Quem escolhe é a pessoa, no botão do topo (BotaoTema); sem
+ * escolha, vale o do sistema. A escolha mora em public/tema.js, que roda no <head> e põe
+ * data-tema="claro|escuro" no <html>: aqui só se lê esse atributo.
  *
  * As cores moram em variáveis CSS (`--c-<token>`, em canais "R G B"), geradas a partir do
  * tailwind.config.js. Quem desenha em canvas não enxerga classe do Tailwind: lê a variável
@@ -20,18 +21,24 @@ export function corDoTema(nome) {
 
 export const rgb = ([r, g, b], a = 1) => `rgba(${r}, ${g}, ${b}, ${a})`
 
-/** true no tema escuro. Atualiza sozinho quando o sistema troca de tema. */
+const escuroAgora = () => {
+  const t = document.documentElement.getAttribute('data-tema')
+  if (t) return t === 'escuro'
+  return !!window.matchMedia && window.matchMedia(CONSULTA).matches
+}
+
+/** true no tema escuro. Atualiza sozinho quando a pessoa ou o sistema troca de tema. */
 export function useTemaEscuro() {
-  const [escuro, setEscuro] = useState(
-    () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(CONSULTA).matches
-  )
+  // Começa no claro, como o HTML pré-renderizado, e acerta depois de montar.
+  const [escuro, setEscuro] = useState(false)
   useEffect(() => {
-    if (!window.matchMedia) return
-    const mq = window.matchMedia(CONSULTA)
-    const muda = () => setEscuro(mq.matches)
+    const muda = () => setEscuro(escuroAgora())
     muda()
-    mq.addEventListener ? mq.addEventListener('change', muda) : mq.addListener(muda)
-    return () => (mq.removeEventListener ? mq.removeEventListener('change', muda) : mq.removeListener(muda))
+    const obs = new MutationObserver(muda)
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-tema'] })
+    const mq = window.matchMedia ? window.matchMedia(CONSULTA) : null
+    mq?.addEventListener?.('change', muda)
+    return () => { obs.disconnect(); mq?.removeEventListener?.('change', muda) }
   }, [])
   return escuro
 }

@@ -3,11 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Tema: segue o navegador. O fundo certo já vem no primeiro quadro, antes do CSS. -->
+    <!-- Tema claro ou escuro (botão no topo; sem escolha, o do sistema). /tema.js roda antes de desenhar, para o
+         fundo certo já vir no primeiro quadro. -->
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)" />
-    <style>html{background:#FFFFFF}@media (prefers-color-scheme: dark){html{background:#0B1220}}</style>
+    <meta name="theme-color" content="#FFFFFF" data-claro="#FFFFFF" data-escuro="#0B1220" />
+    <script src="/tema.js"></script>
+    <style>html{background:#FFFFFF}html[data-tema=escuro]{background:#0B1220}@media (prefers-color-scheme: dark){html:not([data-tema]){background:#0B1220}}</style>
     <script>
       // Movimento: liga a classe que autoriza o CSS a esconder conteúdo antes de revelar.
       // Só entra com JavaScript, requestAnimationFrame e SEM preferência por menos movimento.

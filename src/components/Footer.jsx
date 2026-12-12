@@ -13,18 +13,8 @@ export default function Footer() {
       <Reveal className="container-site grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.3fr_1fr_1fr] gap-7 lg:gap-10 pb-10">
         <div className="col-span-2 lg:col-span-1">
           <Link to="/" aria-label="IBA Estúdio, página inicial" className="flex items-center text-ink hover:no-underline">
-            <picture>
-            <source srcSet="/img/logo-iba-horizontal-branco-acento.png" media="(prefers-color-scheme: dark)" />
-            <img
-              src="/img/logo-iba-horizontal.png"
-              alt="IBA Estúdio"
-              width="121"
-              height="40"
-              loading="lazy"
-              decoding="async"
-              className="h-10 w-auto object-contain shrink-0"
-            />
-            </picture>
+            <img src="/img/logo-iba-horizontal.png" alt="IBA Estúdio" width="121" height="40" loading="lazy" decoding="async" className="so-claro h-10 w-auto object-contain shrink-0" />
+            <img src="/img/logo-iba-horizontal-branco-acento.png" alt="IBA Estúdio" width="121" height="40" loading="lazy" decoding="async" className="so-escuro h-10 w-auto object-contain shrink-0" />
           </Link>
           <p className="text-gray-600 text-[0.95rem] mt-4 max-w-[34ch]">Estúdio de jogos web e animação cartoon para marcas, em Porto Alegre.</p>
         </div>

@@ -75,10 +75,8 @@ export default function Sobre() {
           <div className="grid lg:grid-cols-[0.45fr_0.55fr] gap-10 items-center">
             <Reveal className="flex justify-center">
               <div className="w-52 h-52 bg-surface border border-gray-200 rounded-3xl shadow flex items-center justify-center">
-                <picture>
-                  <source srcSet="/img/simbolo-iba-branco-acento.png" media="(prefers-color-scheme: dark)" />
-                  <img src="/img/simbolo-iba.png" alt="Nó, o mascote polvo da IBA Estúdio" width="160" height="140" loading="lazy" decoding="async" className="w-40 h-auto object-contain" />
-                </picture>
+                <img src="/img/simbolo-iba.png" alt="Nó, o mascote polvo da IBA Estúdio" width="160" height="140" loading="lazy" decoding="async" className="so-claro w-40 h-auto object-contain" />
+                <img src="/img/simbolo-iba-branco-acento.png" alt="Nó, o mascote polvo da IBA Estúdio" width="160" height="140" loading="lazy" decoding="async" className="so-escuro w-40 h-auto object-contain" />
               </div>
             </Reveal>
 

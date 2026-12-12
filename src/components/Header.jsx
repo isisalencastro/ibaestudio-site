@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { EASE, NAVBAR, PRIMEIRA_TELA, movimentoLigado } from '../lib/motion'
 import { DEMOS_URL, JOGOS_URL } from '../lib/site'
+import BotaoTema from './BotaoTema'
 
 const links = [
   { to: '/servicos', label: 'Serviços' },
@@ -15,17 +16,9 @@ const links = [
 function Brand() {
   return (
     <Link to="/" aria-label="IBA Estúdio, página inicial" className="flex items-center text-ink hover:no-underline">
-      <picture>
-        {/* No tema escuro, a versão branca da logo: o azul da marca some no fundo escuro. */}
-        <source srcSet="/img/logo-iba-horizontal-branco-acento.png" media="(prefers-color-scheme: dark)" />
-        <img
-          src="/img/logo-iba-horizontal.png"
-          alt="IBA Estúdio"
-          width="133"
-          height="44"
-          className="h-11 w-auto shrink-0 object-contain"
-        />
-      </picture>
+      {/* No tema escuro, a versão branca da logo: o azul da marca some no fundo escuro. */}
+      <img src="/img/logo-iba-horizontal.png" alt="IBA Estúdio" width="133" height="44" className="so-claro h-11 w-auto shrink-0 object-contain" />
+      <img src="/img/logo-iba-horizontal-branco-acento.png" alt="IBA Estúdio" width="133" height="44" className="so-escuro h-11 w-auto shrink-0 object-contain" />
     </Link>
   )
 }
@@ -121,9 +114,13 @@ export default function Header() {
                 {l.label}
               </NavLink>
             ))}
+            <BotaoTema className="ml-1" />
             <Link to="/contato" className="btn btn-secondary min-h-[44px] px-5 py-2.5 text-[0.95rem] ml-2.5">Entre em contato</Link>
           </nav>
 
+          {/* No celular o botão do tema fica do lado do menu, sempre à mão. */}
+          <div className="md:hidden flex items-center gap-1">
+          <BotaoTema />
           <button
             className="md:hidden flex w-11 h-11 items-center justify-center rounded-lg border-0 bg-transparent cursor-pointer"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -135,6 +132,7 @@ export default function Header() {
               <span className={`absolute left-0 w-[22px] h-[2px] bg-ink transition-transform ${open ? '-translate-y-[7px] -rotate-45' : 'top-[7px]'}`} />
             </span>
           </button>
+          </div>
         </div>
       </motion.header>
 

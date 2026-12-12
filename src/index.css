@@ -525,8 +525,12 @@ html.movimento {
 .registro .ponto-pulso::after {
   background: #7AAEF2;
 }
+:root[data-tema="escuro"] .registro {
+  background: #13264A;
+  box-shadow: 0 0 0 1px rgba(122, 174, 242, 0.18);
+}
 @media (prefers-color-scheme: dark) {
-  .registro {
+  :root:not([data-tema]) .registro {
     background: #13264A;
     box-shadow: 0 0 0 1px rgba(122, 174, 242, 0.18);
   }
@@ -606,3 +610,19 @@ html.movimento {
   .movimento .registro-flutua { animation: none; }
   .movimento .fio-destaque path { stroke-dashoffset: 0 !important; transition: none; }
 }
+
+/* ---------------------------------------------------------------------------
+   Tema claro ou escuro (public/tema.js). A logo tem duas versões: a azul no claro e a branca
+   no escuro (o azul da marca some no fundo escuro). As duas vão no HTML e o CSS mostra uma.
+   ------------------------------------------------------------------------- */
+.so-escuro { display: none !important; }
+:root[data-tema="escuro"] .so-claro { display: none !important; }
+:root[data-tema="escuro"] .so-escuro { display: inline-block !important; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) .so-claro { display: none !important; }
+  :root:not([data-tema]) .so-escuro { display: inline-block !important; }
+}
+.icone-lua { display: block; }
+.icone-sol { display: none; }
+:root[data-tema="escuro"] .icone-lua { display: none; }
+:root[data-tema="escuro"] .icone-sol { display: block; }

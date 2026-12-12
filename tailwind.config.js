@@ -5,7 +5,7 @@ import plugin from 'tailwindcss/plugin.js'
  * Cores da marca: fonte única, em hex, dos dois temas (docs/DESIGN.md, blocos `colors` e
  * `colors_escuro`). O gate de acessibilidade lê estes dois objetos e compara com o doc.
  *
- * O tema segue o navegador (prefers-color-scheme). As classes do Tailwind apontam para
+ * O tema é o do botão do topo (data-tema no <html>, public/tema.js) ou, sem escolha, o do navegador. As classes do Tailwind apontam para
  * variáveis CSS, e as variáveis são geradas daqui pelo plugin no fim do arquivo: não há
  * segundo lugar com o mesmo número.
  *
@@ -107,11 +107,14 @@ export default {
   plugins: [
     plugin(({ addBase }) => {
       addBase({
-        ':root': { ...variaveis(CLARO), 'color-scheme': 'light dark' },
+        ':root': { ...variaveis(CLARO), 'color-scheme': 'light' },
+        // Escuro: pelo botão do topo (public/tema.js põe data-tema no <html>) ou, sem JavaScript, pelo sistema.
+        ':root[data-tema="escuro"]': { ...variaveis(ESCURO), 'color-scheme': 'dark' },
+        // Fundo azul chapado fica no azul da marca: ele carrega texto branco.
+        ':root[data-tema="escuro"] .bg-blue, :root[data-tema="escuro"] .transicao-painel': { '--c-blue': canais(CLARO.blue) },
         '@media (prefers-color-scheme: dark)': {
-          ':root': variaveis(ESCURO),
-          // Fundo azul chapado fica no azul da marca: ele carrega texto branco.
-          '.bg-blue, .transicao-painel': { '--c-blue': canais(CLARO.blue) }
+          ':root:not([data-tema])': { ...variaveis(ESCURO), 'color-scheme': 'dark' },
+          ':root:not([data-tema]) .bg-blue, :root:not([data-tema]) .transicao-painel': { '--c-blue': canais(CLARO.blue) }
         }
       })
     })
