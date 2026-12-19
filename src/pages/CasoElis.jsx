@@ -10,7 +10,7 @@ import { waLink, WA_MESSAGES } from '../lib/site'
 // do site ao jogo. Só fatos conferidos no código entregue (clientes/confeitaria-da-tia no repo iba-estudio).
 // Sem número de venda: os resultados entram aqui quando existirem e forem medidos.
 const SITE_ELIS = 'https://elis-doces.vercel.app/'
-const JOGO_ELIS = '/demos/memoria-da-elis/'
+const JOGO_ELIS = 'https://elis-doces.vercel.app/jogo/' // o jogo no site da própria Elis (cópia em /demos/memoria-da-elis/)
 
 const entregas = [
   {
@@ -27,7 +27,7 @@ const entregas = [
   },
   {
     nome: 'Um jogo com os doces dela',
-    texto: 'A Memória da Elis: brigadeiro, coxinha, pudim e os outros produtos viram cartas, com as cores e a logo da marca. No fim, um botão leva para o cardápio.'
+    texto: 'A Memória da Elis: brigadeiro, coxinha, pudim e os outros produtos viram cartas, com as cores e a logo da marca. Fica no próprio site dela, e no fim um botão leva para o cardápio.'
   }
 ]
 
