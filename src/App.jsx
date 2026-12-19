@@ -14,6 +14,7 @@ import Perguntas from './pages/Perguntas'
 import Sobre from './pages/Sobre'
 import Contato from './pages/Contato'
 import Politicas from './pages/Politicas'
+import CasoElis from './pages/CasoElis'
 import NaoEncontrada from './pages/NaoEncontrada'
 
 function ScrollToTop() {
@@ -67,6 +68,7 @@ export default function App() {
           <Route path="/sobre" element={<Sobre />} />
           <Route path="/contato" element={<Contato />} />
           <Route path="/politicas" element={<Politicas />} />
+          <Route path="/casos/elis-doces" element={<CasoElis />} />
           <Route path="*" element={<NaoEncontrada />} />
         </Routes>
       </main>

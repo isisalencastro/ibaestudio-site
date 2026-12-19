@@ -50,6 +50,11 @@ export const ROTAS = {
   // Uma por frente de serviço (v7). Título e descrição moram em lib/conteudo.js, com o resto
   // do texto do serviço.
   ...Object.fromEntries(SERVICOS.map((s) => [rotaDoServico(s.id), s.seo])),
+  '/casos/elis-doces': {
+    titulo: 'Caso Elis Doces e Salgados: site e jogo | IBA Estúdio',
+    descricao:
+      'Como a IBA montou a loja online, a conta do lucro e um jogo da memória com os doces da Elis Doces e Salgados, confeitaria de Porto Alegre.'
+  },
   '/politicas': {
     titulo: 'Política de privacidade e termos de uso | IBA Estúdio',
     descricao:

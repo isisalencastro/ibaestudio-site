@@ -325,6 +325,31 @@ export default function Home() {
       </section>
       )}
 
+      {/* Caso real (19/12/2026): a Elis Doces e Salgados, com site e jogo no ar. Mesmo formato do bloco dos jogos
+          próprios. Sem número de resultado até haver medida. */}
+      <section className="secao pb-6 lg:pb-6" id="caso-elis" aria-labelledby="caso-elis-titulo">
+        <div className="container-site">
+          <Reveal>
+            <div className="bg-surface border border-gray-200 rounded-3xl p-7 sm:p-10 lg:px-14 lg:py-10 flex flex-col lg:flex-row lg:items-center gap-7 lg:gap-12">
+              <img src="/img/casos/elis-jogo-memoria.webp" alt="" width="390" height="720" loading="lazy" decoding="async" className="hidden sm:block w-28 h-auto rounded-xl border border-gray-200 shadow" />
+              <div className="flex-1">
+                <p className="eyebrow">Caso</p>
+                <h2 id="caso-elis-titulo" className="text-[clamp(1.35rem,2.2vw,1.6rem)] mb-3">Uma confeitaria com loja online e jogo próprio</h2>
+                <p className="text-gray-600 text-[1.02rem] max-w-[54ch]">
+                  Para a Elis Doces e Salgados, de Porto Alegre, a IBA fez o site que manda o pedido pronto para o WhatsApp e a Memória da Elis, um jogo com os doces dela.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+                <Link className="btn btn-secondary" to="/casos/elis-doces">
+                  Ver o caso
+                  <ArrowRightIcon size={16} />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Frente de jogos da casa. Bloco de produto, no mesmo formato do bloco da Praxe (antetítulo, título,
           uma frase e um link), e de propósito fora da lista de serviços: os jogos próprios
           não são serviço vendido, são a vitrine do estúdio. O texto é medido, não inventado: os três jogos

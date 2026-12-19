@@ -28,6 +28,10 @@
     {
       "source": "/politicas",
       "destination": "/politicas/index.html"
+    },
+    {
+      "source": "/casos/elis-doces",
+      "destination": "/casos/elis-doces/index.html"
     }
   ],
   "redirects": [

@@ -45,6 +45,7 @@ export default function Footer() {
                 Jogos IBA
               </a>
             </li>
+            <li><Link to="/casos/elis-doces" className="text-gray-600 text-[0.95rem] hover:text-blue">Caso Elis Doces</Link></li>
             <li><Link to="/sobre" className="text-gray-600 text-[0.95rem] hover:text-blue">Sobre</Link></li>
             <li><Link to="/contato" className="text-gray-600 text-[0.95rem] hover:text-blue">Contato</Link></li>
           </ul>
