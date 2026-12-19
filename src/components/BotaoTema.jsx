@@ -11,7 +11,7 @@ export default function BotaoTema({ className = '' }) {
       aria-pressed="false"
       aria-label="Tema escuro"
       title="Trocar entre tema claro e escuro"
-      className={`inline-flex w-11 h-11 items-center justify-center rounded-lg border-0 bg-transparent text-gray-600 hover:text-blue hover:bg-blue-soft2 cursor-pointer transition-colors ${className}`}
+      className={`inline-flex shrink-0 w-11 h-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-lg border-0 bg-transparent text-gray-600 hover:text-blue hover:bg-blue-soft2 cursor-pointer transition-colors ${className}`}
     >
       <svg className="icone-lua" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
